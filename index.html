@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Памятники на заказ — мемориальная мастерская «Монолит»</title>
+  <meta name="description" content="Каталог памятников на заказ: гранит, габбро-диабаз, мрамор. Индивидуальные проекты, 3D-макет до оплаты, изготовление от 3 дней, установка под ключ.">
+  <meta name="theme-color" content="#F1EDE6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23221F1B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23F1EDE6' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Onest:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Перейти к каталогу</a>
+
+  <div class="promo-bar">
+    <div class="container promo-bar__inner" aria-label="Преимущества">
+      <span>Бесплатный 3D-макет до оплаты</span>
+      <i aria-hidden="true">✦</i>
+      <span>Рассрочка 0%</span>
+      <i aria-hidden="true">✦</i>
+      <span>Изготовление от 3 дней</span>
+      <i aria-hidden="true">✦</i>
+      <span>Установка под ключ</span>
+    </div>
+  </div>
+
+  <header class="site-nav" id="top">
+    <div class="container nav-row">
+      <a class="brand" href="#top" aria-label="Монолит — на главную">
+        <span class="brand__mark">МОНОЛИТ</span>
+        <span class="brand__sub">мемориальная мастерская</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#catalog" data-set-category="complex">Комплексы</a>
+        <a href="#about">О мастерской</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#lead">Контакты</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-phone" href="tel:+74950000000">+7 495 000-00-00</a>
+        <a class="btn btn--dark btn--sm" href="#lead">Рассчитать</a>
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="#top">Главная</a>
+        <span aria-hidden="true">/</span>
+        <a href="#catalog">Каталог</a>
+        <span aria-hidden="true">/</span>
+        <a href="#catalog">Памятники</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">На заказ</span>
+      </nav>
+
+      <div class="hero__grid">
+        <h1 class="hero__title">Памятники<br><em>на заказ</em></h1>
+        <div class="hero__aside">
+          <p class="hero__lead">Индивидуальные мемориальные композиции из натурального камня. Проектируем, изготавливаем и устанавливаем — от первого эскиза до благоустройства участка.</p>
+          <dl class="hero__stats">
+            <div><dt>18</dt><dd>моделей в каталоге</dd></div>
+            <div><dt>от 54 000 ₽</dt><dd>с изготовлением</dd></div>
+            <div><dt>от 3 дней</dt><dd>срок производства</dd></div>
+            <div><dt>10 лет</dt><dd>гарантии на камень</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <form class="search" id="searchForm" role="search">
+        <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <label class="sr-only" for="searchInput">Поиск по каталогу</label>
+        <input id="searchInput" type="search" name="q" placeholder="Найти модель — арка, габбро, сердце" autocomplete="off">
+        <button type="submit" class="btn btn--dark btn--sm">Найти</button>
+      </form>
+    </section>
+
+    <section class="catalog container" id="catalog" aria-labelledby="catalogTitle">
+      <div class="section-head">
+        <h2 id="catalogTitle">Каталог моделей</h2>
+        <p class="section-count" id="resultCount" aria-live="polite"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips chips--categories" id="categoryChips" role="group" aria-label="Категории"></div>
+        <div class="toolbar__row">
+          <div class="chips chips--materials" id="materialChips" role="group" aria-label="Материал"></div>
+          <div class="toolbar__controls">
+            <label class="select">
+              <span>Цена</span>
+              <select id="priceFilter">
+                <option value="all">Любая</option>
+                <option value="0-80000">до 80 000 ₽</option>
+                <option value="80000-150000">80–150 тыс. ₽</option>
+                <option value="150000-">от 150 тыс. ₽</option>
+              </select>
+            </label>
+            <label class="select">
+              <span>Сортировка</span>
+              <select id="sortSelect">
+                <option value="popular">По популярности</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="new">Новинки</option>
+              </select>
+            </label>
+            <button class="reset-btn" id="resetBtn" type="button" hidden>Сбросить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+      <p class="empty" id="emptyState" hidden>По этим параметрам ничего не нашлось. Попробуйте сбросить фильтры — или закажите индивидуальный проект.</p>
+
+      <div class="catalog__more">
+        <button class="btn btn--ghost" id="showMoreBtn" type="button">Показать ещё</button>
+      </div>
+    </section>
+
+    <section class="bento container" id="about" aria-labelledby="aboutTitle">
+      <div class="section-head">
+        <h2 id="aboutTitle">Почему нас выбирают</h2>
+        <p class="section-note">Собственный цех, инженерный подход и бережное отношение к деталям.</p>
+      </div>
+
+      <div class="bento__grid">
+        <article class="tile tile--quote">
+          <p class="tile__eyebrow">Мастерская «Монолит»</p>
+          <blockquote>«Памятник — это не про камень. Это про память, которой нужна форма».</blockquote>
+          <a class="link-arrow link-arrow--light" href="#lead">Обсудить проект <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="tile">
+          <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <h3>10 лет гарантии</h3>
+          <p>На камень, монтаж и гравировку. Фиксированная смета в договоре.</p>
+        </article>
+
+        <article class="tile">
+          <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+          <h3>3D-макет до оплаты</h3>
+          <p>Согласуем форму, размер, портрет и надписи до начала работ.</p>
+        </article>
+
+        <article class="tile">
+          <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V10l6-4 6 4v11"/><path d="M10 21v-6h4v6"/></svg>
+          <h3>Своё производство</h3>
+          <p>Камнеобработка, гравировка и сборка — в одном цехе, без посредников.</p>
+        </article>
+
+        <article class="tile">
+          <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18"/><path d="M5 19v-6l7-4 7 4v6"/><path d="M9 19v-4h6v4"/></svg>
+          <h3>Установка и благоустройство</h3>
+          <p>Фундамент, плитка, ограждение и уход за участком — под ключ.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="steps container" aria-labelledby="stepsTitle">
+      <div class="section-head">
+        <h2 id="stepsTitle">Как заказать</h2>
+        <p class="section-note">Пять шагов от первого разговора до установки.</p>
+      </div>
+      <ol class="steps__list">
+        <li><span class="steps__num">01</span><h3>Консультация</h3><p>Обсуждаем пожелания, бюджет и место установки.</p></li>
+        <li><span class="steps__num">02</span><h3>Макет</h3><p>Готовим эскиз и 3D-визуализацию, согласовываем портрет и надписи.</p></li>
+        <li><span class="steps__num">03</span><h3>Замер</h3><p>Выезжаем на место, проверяем грунт и готовим фундамент.</p></li>
+        <li><span class="steps__num">04</span><h3>Изготовление</h3><p>Режем, полируем и гравируем камень. От трёх дней.</p></li>
+        <li><span class="steps__num">05</span><h3>Установка</h3><p>Монтируем, благоустраиваем участок и сдаём по акту.</p></li>
+      </ol>
+    </section>
+
+    <section class="faq container" id="faq" aria-labelledby="faqTitle">
+      <div class="faq__intro">
+        <h2 id="faqTitle">Частые вопросы</h2>
+        <p>Не нашли ответ? Напишите или позвоните — расскажем без давления и навязчивых продаж.</p>
+        <a class="btn btn--ghost btn--sm" href="#lead">Задать вопрос</a>
+      </div>
+      <div class="faq__list">
+        <details>
+          <summary>Сколько стоит памятник на заказ?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Базовая стела — от 54 000 ₽ с изготовлением. Итоговая цена зависит от камня, размеров, формы, гравировки и благоустройства. Смету фиксируем в договоре после замера.</p>
+        </details>
+        <details>
+          <summary>Можно ли увидеть макет до оплаты?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Да. Мы бесплатно готовим эскиз и 3D-визуализацию. Правки по форме, надписям и портрету — до полного согласования.</p>
+        </details>
+        <details>
+          <summary>Сколько занимает изготовление?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Стандартные модели — от 3 рабочих дней. Авторские композиции и сложная гравировка — от 3 до 6 недель в зависимости от загрузки цеха.</p>
+        </details>
+        <details>
+          <summary>Входит ли установка в стоимость?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Установка и благоустройство рассчитываются отдельно и всегда указываются в смете. Работаем на любых кладбищах Москвы и области.</p>
+        </details>
+        <details>
+          <summary>Какие материалы вы используете?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Габбро-диабаз, дымовский, карельский и мансуровский гранит, гранатовый амфиболит, мрамор. Каждая партия проходит входной контроль.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="lead" id="lead" aria-labelledby="leadTitle">
+      <div class="lead__inner">
+        <div class="lead__intro">
+          <p class="eyebrow eyebrow--light">Консультация без обязательств</p>
+          <h2 id="leadTitle">Подберём памятник,<br><em>который будет уместен</em></h2>
+          <p class="lead__text">Оставьте контакты — перезвоним в течение 15 минут в рабочее время, уточним детали и предложим 2–3 варианта под ваш бюджет.</p>
+          <div class="lead__contacts">
+            <a href="tel:+74950000000">+7 495 000-00-00</a>
+            <a href="mailto:hello@monolit.example">hello@monolit.example</a>
+            <span>Москва и область · ежедневно 9:00–20:00</span>
+          </div>
+        </div>
+
+        <form class="lead__form" id="leadForm" novalidate>
+          <div class="field">
+            <label for="nameInput">Имя</label>
+            <input id="nameInput" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+          </div>
+          <div class="field">
+            <label for="phoneInput">Телефон</label>
+            <input id="phoneInput" name="phone" type="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" required>
+          </div>
+          <div class="field field--full">
+            <label for="commentInput">Что важно учесть</label>
+            <textarea id="commentInput" name="comment" rows="3" placeholder="Кладбище, бюджет, пожелания по форме или надписи"></textarea>
+          </div>
+          <label class="check field--full">
+            <input type="checkbox" name="consent" required>
+            <span>Согласен с политикой конфиденциальности и обработкой персональных данных</span>
+          </label>
+          <div class="lead__actions field--full">
+            <button class="btn btn--light" type="submit">Получить консультацию</button>
+            <p class="lead__status" id="leadStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="brand brand--footer" href="#top" aria-label="Монолит — на главную">
+          <span class="brand__mark">МОНОЛИТ</span>
+          <span class="brand__sub">мемориальная мастерская</span>
+        </a>
+        <nav class="footer__col" aria-label="Каталог">
+          <h4>Каталог</h4>
+          <a href="#catalog">Памятники</a>
+          <a href="#catalog" data-set-category="complex">Мемориальные комплексы</a>
+          <a href="#catalog">Благоустройство</a>
+          <a href="#catalog">Ограды</a>
+          <a href="#catalog">Гравировка</a>
+        </nav>
+        <nav class="footer__col" aria-label="Клиентам">
+          <h4>Клиентам</h4>
+          <a href="#about">О мастерской</a>
+          <a href="#faq">Гарантия</a>
+          <a href="#faq">Вопросы и ответы</a>
+          <a href="#lead">Контакты</a>
+        </nav>
+        <nav class="footer__col" aria-label="Услуги">
+          <h4>Услуги</h4>
+          <a href="#lead">Изготовление</a>
+          <a href="#lead">Установка</a>
+          <a href="#lead">3D-проектирование</a>
+          <a href="#lead">Гравировка портрета</a>
+          <a href="#lead">Уход за участком</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Мемориальная мастерская «Монолит». Демонстрационный макет.</p>
+        <div class="footer__legal">
+          <a href="#top">Политика конфиденциальности</a>
+          <a href="#top">Договор оферты</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="productDialog" aria-labelledby="dialogTitle">
+    <button class="dialog__close" id="dialogClose" type="button" aria-label="Закрыть">×</button>
+    <div class="dialog__media" id="dialogMedia" aria-hidden="true"></div>
+    <div class="dialog__body">
+      <p class="eyebrow" id="dialogCategory"></p>
+      <h3 id="dialogTitle"></h3>
+      <p class="dialog__desc" id="dialogDesc"></p>
+      <dl class="specs" id="dialogSpecs"></dl>
+      <div class="dialog__price" id="dialogPrice"></div>
+      <button class="btn btn--dark" id="dialogCta" type="button">Оставить заявку</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
